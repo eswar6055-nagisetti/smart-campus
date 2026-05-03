@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Login - Secure Access')}"></head>
+<body>
+    <div th:replace="~{layout/base :: navbar}"></div>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="glass-card hover-glow p-5 fade-in-up delay-1">
+                    <div class="text-center mb-4">
+                        <div class="d-inline-flex justify-content-center align-items-center rounded-circle mb-3" style="width: 60px; height: 60px; background: rgba(139, 92, 246, 0.1); border: 1px solid var(--accent-violet);">
+                            <i class="bi bi-person-lock fs-2" style="color: var(--accent-violet);"></i>
+                        </div>
+                        <h2 class="fw-bold" style="color: var(--text-main);">Welcome Back</h2>
+                        <p style="color: var(--text-muted);">Enter your credentials to access your account.</p>
+                    </div>
+
+                    <div th:if="${param.error}" class="alert alert-danger bg-glass border-danger text-danger fade-in-up delay-2">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Invalid username or password.
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-info bg-glass border-info text-info fade-in-up delay-2">
+                        <i class="bi bi-info-circle-fill me-2"></i>You have been logged out.
+                    </div>
+                    <div th:if="${param.registered}" class="alert alert-success bg-glass border-success text-success fade-in-up delay-2">
+                        <i class="bi bi-check-circle-fill me-2"></i>Registration successful. Please login.
+                    </div>
+                    
+                    <form th:action="@{/login}" method="post" id="loginForm" class="fade-in-up delay-2">
+                        <div class="mb-3 position-relative">
+                            <label class="fw-bold mb-1" style="color: var(--text-main);">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0" style="border-color: var(--border-glass); color: var(--accent-cyan);"><i class="bi bi-person"></i></span>
+                                <input type="text" name="username" class="form-control border-start-0" placeholder="e.g. student123" required autofocus/>
+                            </div>
+                        </div>
+                        <div class="mb-3 position-relative">
+                            <label class="fw-bold mb-1" style="color: var(--text-main);">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0" style="border-color: var(--border-glass); color: var(--accent-cyan);"><i class="bi bi-key"></i></span>
+                                <input type="password" name="password" class="form-control border-start-0" placeholder="••••••••" required/>
+                            </div>
+                        </div>
+
+                        <!-- CAPTCHA Section -->
+                        <div class="mb-4">
+                            <label class="fw-bold mb-2" style="color: var(--text-main);">Security Verification</label>
+                            <div class="captcha-container">
+                                <canvas id="captchaCanvas" width="150" height="50" title="Click to refresh CAPTCHA"></canvas>
+                                <button type="button" class="btn btn-outline-glow btn-sm py-2 px-3" onclick="generateCaptcha()"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                            </div>
+                            <input type="text" id="captchaInput" class="form-control mt-2" placeholder="Enter the text shown above" required/>
+                            <small id="captchaError" class="text-danger d-none mt-1"><i class="bi bi-x-circle me-1"></i>Incorrect CAPTCHA. Please try again.</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-premium w-100 py-2 fs-5"><i class="bi bi-box-arrow-in-right me-2"></i>Secure Login</button>
+                    </form>
+
+                    <div class="text-center mt-4 fade-in-up delay-3">
+                        <p class="mb-0" style="color: var(--text-muted);">Don't have an account?</p>
+                        <a href="/register" class="fw-bold text-decoration-none" style="color: var(--accent-pink);">Create an Account <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentCaptcha = "";
+
+        function generateCaptcha() {
+            const canvas = document.getElementById('captchaCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Generate random string
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+            currentCaptcha = "";
+            for (let i = 0; i < 6; i++) {
+                currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            // Fill background with light color for contrast against text
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw noise lines
+            for(let i=0; i<6; i++){
+                ctx.strokeStyle = `rgba(${Math.random()*100},${Math.random()*100 + 100},${Math.random()*100 + 150},0.6)`;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.stroke();
+            }
+
+            // Draw text
+            ctx.font = "bold 28px 'Outfit', 'Courier New'";
+            ctx.fillStyle = "#0f172a";
+            ctx.textBaseline = "middle";
+            
+            // Draw each letter with slight random rotation
+            for(let i=0; i<currentCaptcha.length; i++) {
+                ctx.save();
+                ctx.translate(20 + (i * 20), 25);
+                ctx.rotate((Math.random() - 0.5) * 0.4);
+                ctx.fillText(currentCaptcha[i], 0, 0);
+                ctx.restore();
+            }
+        }
+
+        // Initialize captcha on load
+        document.addEventListener("DOMContentLoaded", function() {
+            generateCaptcha();
+            document.getElementById('captchaCanvas').addEventListener('click', generateCaptcha);
+        });
+
+        // Validate before submit
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const input = document.getElementById('captchaInput').value;
+            if (input !== currentCaptcha) {
+                e.preventDefault();
+                document.getElementById('captchaError').classList.remove('d-none');
+                document.getElementById('captchaInput').value = "";
+                generateCaptcha();
+            } else {
+                document.getElementById('captchaError').classList.add('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

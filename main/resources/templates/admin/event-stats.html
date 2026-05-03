@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Event Statistics')}"></head>
+<body>
+    <div th:replace="~{layout/base :: navbar}"></div>
+
+    <div class="container mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-5 fade-in-up delay-1">
+            <div class="d-flex align-items-center">
+                <div class="d-inline-flex justify-content-center align-items-center rounded-circle me-3" style="width: 50px; height: 50px; background: rgba(6, 182, 212, 0.1); border: 1px solid var(--accent-cyan);">
+                    <i class="bi bi-bar-chart-fill fs-3" style="color: var(--accent-cyan);"></i>
+                </div>
+                <h2 class="mb-0 fw-bold" style="color: var(--text-main);">Stats: <span th:text="${event.title}" style="color: var(--accent-cyan);"></span></h2>
+            </div>
+            <div>
+                <a th:href="@{/admin/event/export/{id}(id=${event.id})}" class="btn btn-premium me-2 py-2">
+                    <i class="bi bi-file-earmark-spreadsheet me-2"></i>Export CSV
+                </a>
+                <a href="/admin/dashboard" class="btn btn-outline-glow py-2"><i class="bi bi-arrow-left me-2"></i>Back</a>
+            </div>
+        </div>
+        
+        <div class="row g-4 mb-5 fade-in-up delay-2">
+            <div class="col-md-4">
+                <div class="stat-card text-center hover-glow">
+                    <i class="bi bi-people-fill stat-icon mb-2 d-block"></i>
+                    <h5 style="color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Registrations</h5>
+                    <div class="stat-value" th:text="${count}">0</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center hover-glow" style="animation-delay: 0.1s;">
+                    <i class="bi bi-building stat-icon mb-2 d-block"></i>
+                    <h5 style="color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Capacity</h5>
+                    <div class="stat-value" th:text="${event.capacity}">0</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center hover-glow" style="animation-delay: 0.2s;">
+                    <i class="bi bi-ticket-perforated-fill stat-icon mb-2 d-block"></i>
+                    <h5 style="color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Available Spots</h5>
+                    <div class="stat-value" th:text="${event.capacity - count}">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-4 fade-in-up delay-3">
+            <h4 class="fw-bold mb-4" style="color: var(--text-main);"><i class="bi bi-card-list me-2" style="color: var(--accent-violet);"></i>Registered Students</h4>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th><i class="bi bi-person me-2"></i>Username</th>
+                            <th><i class="bi bi-clock-history me-2"></i>Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="reg : ${registrations}">
+                            <td class="fw-bold" style="color: var(--text-main);" th:text="${reg.user.username}">User</td>
+                            <td th:text="${#temporals.format(reg.registrationDate, 'dd MMM yyyy HH:mm:ss')}">Date</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(registrations)}">
+                            <td colspan="2" class="text-center py-5">
+                                <i class="bi bi-emoji-frown display-4 mb-3 d-block" style="color: var(--border-glass);"></i>
+                                <span style="color: var(--text-muted);">No registrations yet.</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

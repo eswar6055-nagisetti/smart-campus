@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Register - Smart Campus')}"></head>
+<body>
+    <div th:replace="~{layout/base :: navbar}"></div>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="glass-card hover-glow p-5 fade-in-up delay-1">
+                    <div class="text-center mb-4">
+                        <div class="d-inline-flex justify-content-center align-items-center rounded-circle mb-3" style="width: 60px; height: 60px; background: rgba(6, 182, 212, 0.1); border: 1px solid var(--accent-cyan);">
+                            <i class="bi bi-person-plus fs-2" style="color: var(--accent-cyan);"></i>
+                        </div>
+                        <h2 class="fw-bold" style="color: var(--text-main);">Join Campus Events</h2>
+                        <p style="color: var(--text-muted);">Register to discover and attend premium symposiums.</p>
+                    </div>
+
+                    <div th:if="${error}" class="alert alert-danger bg-glass border-danger text-danger fade-in-up delay-2">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${error}"></span>
+                    </div>
+                    
+                    <form th:action="@{/register}" method="post" th:object="${user}" class="fade-in-up delay-2">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="fw-bold mb-1" style="color: var(--text-main);">Full Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-end-0" style="border-color: var(--border-glass); color: var(--accent-cyan);"><i class="bi bi-person-vcard"></i></span>
+                                    <input type="text" th:field="*{fullName}" class="form-control border-start-0" placeholder="John Doe" required autofocus/>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="fw-bold mb-1" style="color: var(--text-main);">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-end-0" style="border-color: var(--border-glass); color: var(--accent-cyan);"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" th:field="*{email}" class="form-control border-start-0" placeholder="student@university.edu" required/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-bold mb-1" style="color: var(--text-main);">Phone Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0" style="border-color: var(--border-glass); color: var(--accent-cyan);"><i class="bi bi-telephone"></i></span>
+                                <input type="text" th:field="*{phone}" class="form-control border-start-0" placeholder="e.g. 555-1234" required/>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-bold mb-1" style="color: var(--text-main);">Campus Address</label>
+                            <textarea th:field="*{address}" class="form-control" placeholder="Dormitory A, Room 405" required rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-bold mb-1" style="color: var(--text-main);">Choose a Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0" style="border-color: var(--border-glass); color: var(--accent-violet);"><i class="bi bi-at"></i></span>
+                                <input type="text" th:field="*{username}" class="form-control border-start-0" placeholder="e.g. student123" required/>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="fw-bold mb-1" style="color: var(--text-main);">Create a Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0" style="border-color: var(--border-glass); color: var(--accent-violet);"><i class="bi bi-shield-lock"></i></span>
+                                <input type="password" th:field="*{password}" class="form-control border-start-0" placeholder="Min. 6 characters" required minlength="6"/>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-premium w-100 py-2 fs-5"><i class="bi bi-person-check-fill me-2"></i>Create Account</button>
+                    </form>
+
+                    <div class="text-center mt-4 fade-in-up delay-3">
+                        <p class="mb-0" style="color: var(--text-muted);">Already have an account?</p>
+                        <a href="/login" class="fw-bold text-decoration-none" style="color: var(--accent-cyan);">Sign In Here <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
