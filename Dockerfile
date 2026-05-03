@@ -5,7 +5,7 @@ COPY pom.xml .
 # Download dependencies first (cache them if pom doesn't change)
 RUN mvn dependency:go-offline
 
-COPY src ./src
+COPY main ./src/main
 # Build the application skipping tests to speed up the process
 RUN mvn clean package -DskipTests
 
